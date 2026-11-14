@@ -27,6 +27,7 @@ export type ChannelRunConfig = {
   responseModelBaseUrl: string
   queryModelBaseUrl: string
   userProviderKeyId: string
+  companyProviderKeyId: string
   responseModelProviderKeyRef: Record<string, any> | null
 }
 
@@ -101,6 +102,33 @@ export function extractChannelRunConfig(agentObj: any): ChannelRunConfig {
       configurable.user_provider_key_id,
       config.user_provider_key_id,
     ),
+    companyProviderKeyId: pickString(
+      configurable.company_provider_key_id,
+      config.company_provider_key_id,
+      providerKeyRef?.company_provider_key_id,
+    ),
     responseModelProviderKeyRef: providerKeyRef,
+  }
+}
+
+/** Key fields for a run. A company key replaces the personal key. */
+export function providerKeyRunFields(config: ChannelRunConfig): Record<string, unknown> {
+  if (config.companyProviderKeyId) {
+    return {
+      company_provider_key_id: config.companyProviderKeyId,
+      user_provider_key_id: null,
+      response_model_provider_key_ref: {
+        ...(config.responseModelProviderKeyRef ?? {}),
+        company_provider_key_id: config.companyProviderKeyId,
+        user_provider_key_id: null,
+        owner_strapi_user_id: null,
+      },
+    }
+  }
+  return {
+    ...(config.userProviderKeyId ? { user_provider_key_id: config.userProviderKeyId } : {}),
+    ...(config.responseModelProviderKeyRef
+      ? { response_model_provider_key_ref: config.responseModelProviderKeyRef }
+      : {}),
   }
 }

@@ -24,7 +24,7 @@ import {
 import { messageMetadataManager, type ChatMessage, type MessageMetadata } from "@/lib/message-metadata"
 import { useAppAuth } from "@/lib/app-auth"
 import { buildSystemMessageWithUserProfile, loadChatUserProfile } from "@/lib/chat-user-profile"
-import { extractChannelRunConfig } from "@/lib/channel-run-config"
+import { extractChannelRunConfig, providerKeyRunFields } from "@/lib/channel-run-config"
 import { useI18n } from "@/lib/i18n"
 
 interface EmbedChatInterfaceProps {
@@ -1292,12 +1292,7 @@ export function EmbedChatInterface({ initialAgent, embedUserId, embedId }: Embed
           ...(channelConfig.queryModelBaseUrl
             ? { query_model_base_url: channelConfig.queryModelBaseUrl }
             : {}),
-          ...(channelConfig.userProviderKeyId
-            ? { user_provider_key_id: channelConfig.userProviderKeyId }
-            : {}),
-          ...(channelConfig.responseModelProviderKeyRef
-            ? { response_model_provider_key_ref: channelConfig.responseModelProviderKeyRef }
-            : {}),
+          ...providerKeyRunFields(channelConfig),
           ...(hasMergedApps ? { apps: mergedApps } : {}),
               distribution_channel: getEmbedDistributionChannel(), // Pass to backend for security filtering
             }
@@ -1567,12 +1562,7 @@ export function EmbedChatInterface({ initialAgent, embedUserId, embedId }: Embed
               ...(channelConfig.queryModelBaseUrl
                 ? { query_model_base_url: channelConfig.queryModelBaseUrl }
                 : {}),
-              ...(channelConfig.userProviderKeyId
-                ? { user_provider_key_id: channelConfig.userProviderKeyId }
-                : {}),
-              ...(channelConfig.responseModelProviderKeyRef
-                ? { response_model_provider_key_ref: channelConfig.responseModelProviderKeyRef }
-                : {}),
+              ...providerKeyRunFields(channelConfig),
               ...(hasMergedApps ? { apps: mergedApps } : {}),
               distribution_channel: getEmbedDistributionChannel(), // Pass to backend for security filtering
             }
@@ -1695,12 +1685,7 @@ export function EmbedChatInterface({ initialAgent, embedUserId, embedId }: Embed
               ...(channelConfig.queryModelBaseUrl
                 ? { query_model_base_url: channelConfig.queryModelBaseUrl }
                 : {}),
-              ...(channelConfig.userProviderKeyId
-                ? { user_provider_key_id: channelConfig.userProviderKeyId }
-                : {}),
-              ...(channelConfig.responseModelProviderKeyRef
-                ? { response_model_provider_key_ref: channelConfig.responseModelProviderKeyRef }
-                : {}),
+              ...providerKeyRunFields(channelConfig),
               ...(hasMergedApps ? { apps: mergedApps } : {}),
               distribution_channel: getEmbedDistributionChannel(), // Pass to backend for security filtering
             }

@@ -11,6 +11,7 @@ import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Brain, Sparkles, Globe } from "lucide-react"
+import { AgentKeyCaption } from "@/components/agent-key-caption"
 
 interface AgentInfoModalProps {
   isOpen: boolean
@@ -62,6 +63,9 @@ export function AgentInfoModal({ isOpen, onClose, agent }: AgentInfoModalProps) 
           <div className="text-center space-y-1">
             <h2 className="text-xl font-bold">{agent.name}</h2>
             <p className="text-sm text-muted-foreground">{agent.profession || "AI Assistant"}</p>
+            <p className="text-xs text-muted-foreground">
+              <AgentKeyCaption agent={agent} />
+            </p>
           </div>
 
           {agent.description && (

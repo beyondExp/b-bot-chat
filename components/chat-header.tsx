@@ -6,6 +6,7 @@ import { UserProfile } from "@/components/user-profile"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { AgentInfoModal } from "@/components/agent-info-modal"
+import { AgentKeyCaption } from "@/components/agent-key-caption"
 import { useI18n } from "@/lib/i18n"
 
 interface ChatHeaderProps {
@@ -81,7 +82,9 @@ export function ChatHeader({
             </div>
             <div className="flex flex-col">
               <span className="font-semibold text-sm leading-none">{agentName}</span>
-              <span className="text-xs text-muted-foreground mt-1">{t("header.online")}</span>
+              <span className="text-xs text-muted-foreground mt-1">
+                <AgentKeyCaption agent={agentData} fallback={t("header.online")} />
+              </span>
             </div>
           </div>
         </div>

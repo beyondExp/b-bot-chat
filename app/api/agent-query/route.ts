@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import crypto from "crypto"
 import { appOrigin } from "@/lib/app-origin"
-import { extractChannelRunConfig } from "@/lib/channel-run-config"
+import { extractChannelRunConfig, providerKeyRunFields } from "@/lib/channel-run-config"
 
 export const maxDuration = 60
 
@@ -249,12 +249,7 @@ export async function POST(request: NextRequest) {
           ...(runConfig.queryModelBaseUrl
             ? { query_model_base_url: runConfig.queryModelBaseUrl }
             : {}),
-          ...(runConfig.userProviderKeyId
-            ? { user_provider_key_id: runConfig.userProviderKeyId }
-            : {}),
-          ...(runConfig.responseModelProviderKeyRef
-            ? { response_model_provider_key_ref: runConfig.responseModelProviderKeyRef }
-            : {}),
+          ...providerKeyRunFields(runConfig),
           ...(Object.keys(apps).length ? { apps } : {}),
           distribution_channel: distributionChannel,
         },

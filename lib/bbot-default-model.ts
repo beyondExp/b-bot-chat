@@ -62,7 +62,8 @@ export function applyDefaultBbotModel(body: any) {
       : ""
   const hasProviderKeyRef =
     Boolean(configurable.response_model_provider_key_ref) ||
-    Boolean(configurable.user_provider_key_id)
+    Boolean(configurable.user_provider_key_id) ||
+    Boolean(configurable.company_provider_key_id)
 
   const envModel = readEnv("BBOT_DEFAULT_RESPONSE_MODEL")
   const envBaseUrl = buildDefaultBaseUrl()

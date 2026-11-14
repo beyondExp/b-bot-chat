@@ -28,7 +28,7 @@ import { createContactsStore } from "@/lib/contacts-store"
 import { fetchBranding, type Branding } from "@/lib/branding"
 import { useI18n } from "@/lib/i18n"
 import { buildSystemMessageWithUserProfile, loadChatUserProfile } from "@/lib/chat-user-profile"
-import { extractChannelRunConfig } from "@/lib/channel-run-config"
+import { extractChannelRunConfig, providerKeyRunFields } from "@/lib/channel-run-config"
 import { generateLocalKokoroTts, isLocalKokoroTtsModality } from "@/lib/local-tts-service"
 import {
   DEFAULT_LOCAL_WEBGPU_MODEL,
@@ -1949,12 +1949,7 @@ export function ChatInterface({ initialAgent }: ChatInterfaceProps) {
                   system_message,
                   ...(responseModel ? { response_model: responseModel } : {}),
                   ...(channelConfig.queryModel ? { query_model: channelConfig.queryModel } : {}),
-                  ...(channelConfig.userProviderKeyId
-                    ? { user_provider_key_id: channelConfig.userProviderKeyId }
-                    : {}),
-                  ...(channelConfig.responseModelProviderKeyRef
-                    ? { response_model_provider_key_ref: channelConfig.responseModelProviderKeyRef }
-                    : {}),
+                  ...providerKeyRunFields(channelConfig),
                   ...(hasMergedApps ? { apps: mergedApps } : {}),
                   distribution_channel: { type: "Chat" },
                   input_modalities: Array.isArray((config as any)?.input_modalities) ? (config as any).input_modalities : [],
