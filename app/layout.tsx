@@ -8,6 +8,7 @@ import { AutoTrialBootstrap } from "@/components/auto-trial-bootstrap"
 import { PWAInstaller } from "@/components/pwa-installer"
 import { I18nProvider } from "@/lib/i18n"
 import { LanguagePrompt } from "@/components/language-prompt"
+import Script from "next/script"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -57,6 +58,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
+        <Script defer src="https://analytics.beyond-bot.ch/script.js" data-website-id="f8c7a598-8de0-4b24-8bf6-3c7862ed7a73" strategy="afterInteractive" />
+        <Script defer src="https://analytics.beyond-bot.ch/recorder.js" data-website-id="f8c7a598-8de0-4b24-8bf6-3c7862ed7a73" strategy="afterInteractive" />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <I18nProvider>
             <AuthProvider>
