@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import crypto from "crypto"
 import { applyDefaultBbotModel, isBBotAssistantId } from "@/lib/bbot-default-model"
+import { restoreEmbedAppsFromChannel } from "@/lib/embed-app-hydration"
 import {
   authorizeEmbedThreadAccess,
   getEmbedAgentIdFromRequest,
@@ -714,6 +715,13 @@ async function handleEmbedProxyRequest(request: NextRequest, pathSegments: strin
               }
             }
           }
+          // Server-side restore of redacted MCP/app credentials & guardrails from
+          // Synapse so anonymous browsers never receive secrets yet embeds with
+          // authenticated MCP servers continue to work seamlessly.
+          const rawChannelAssistant = await _fetchAssistantForEmbedCheck(assistantPublicId)
+          if (rawChannelAssistant) {
+            restoreEmbedAppsFromChannel(body as Record<string, any>, rawChannelAssistant)
+          }
         }
       } catch {
         // best-effort; continue even if resolution fails
@@ -875,7 +883,7 @@ async function handleEmbedProxyRequest(request: NextRequest, pathSegments: strin
         if (dcResponse.ok) {
           const distributionChannel = await dcResponse.json().catch(() => null)
           if (distributionChannel) {
-            return NextResponse.json(distributionChannel, {
+            return NextResponse.json(_stripEmbedPasswordSecrets(distributionChannel), {
               status: 200,
               headers: {
                 "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
